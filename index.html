@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember — Premium Restoran</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a96e;
+  --gold2:#e8c98a;
+  --bg:#0c0a08;
+  --bg2:#110f0c;
+  --text:#f0e8dc;
+  --muted:#8a7a6a;
+  --border:rgba(201,169,110,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NOISE */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.6
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 6%;
+  background:linear-gradient(180deg,rgba(12,10,8,0.95) 0%,transparent 100%);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--gold);text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;transition:color .3s;font-weight:400}
+.nav-links a:hover{color:var(--gold)}
+.nav-res{
+  background:transparent;border:1px solid var(--gold);color:var(--gold);
+  padding:10px 22px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;font-family:'Outfit',sans-serif
+}
+.nav-res:hover{background:var(--gold);color:var(--bg)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;text-align:center;padding:0 6%
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,169,110,0.04) 0%, transparent 60%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at center, black, transparent)
+}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-eyebrow{
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;gap:16px
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--gold);opacity:.5}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:300;line-height:.95;
+  margin-bottom:24px;
+  letter-spacing:-.01em
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  color:var(--muted);font-size:.92rem;line-height:1.8;
+  margin-bottom:44px;font-weight:300;max-width:460px;margin-left:auto;margin-right:auto
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:var(--bg);
+  padding:14px 36px;font-size:.75rem;letter-spacing:.15em;
+  text-transform:uppercase;text-decoration:none;transition:all .3s;
+  font-weight:500
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);
+  padding:14px 36px;font-size:.75rem;letter-spacing:.15em;
+  text-transform:uppercase;text-decoration:none;transition:all .3s;
+  font-weight:400
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--muted);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:scrollAnim 2s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:20px;padding:0 6%;margin:0
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.divider-icon{color:var(--gold);font-size:1rem;opacity:.6}
+
+/* ABOUT */
+.about{padding:100px 6%;position:relative;z-index:1}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  max-width:1100px;margin:0 auto
+}
+.about-label{font-size:.67rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.about h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:300;
+  line-height:1.2;margin-bottom:24px
+}
+.about h2 em{font-style:italic;color:var(--gold)}
+.about p{color:var(--muted);font-size:.88rem;line-height:1.9;margin-bottom:16px;font-weight:300}
+.about-stats{display:flex;gap:40px;margin-top:36px;padding-top:36px;border-top:1px solid var(--border)}
+.astat-n{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--gold);line-height:1}
+.astat-l{font-size:.67rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+
+.about-visual{
+  position:relative;height:480px
+}
+.av-main{
+  position:absolute;right:0;top:0;width:80%;height:85%;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;
+  overflow:hidden
+}
+.av-main::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,0.06),transparent)
+}
+.av-accent{
+  position:absolute;left:0;bottom:0;width:55%;height:55%;
+  background:rgba(201,169,110,0.04);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem
+}
+.av-tag{
+  position:absolute;right:10px;bottom:-16px;
+  background:var(--gold);color:var(--bg);
+  padding:10px 20px;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:500;white-space:nowrap
+}
+
+/* MENU */
+.menu{padding:100px 6%;position:relative;z-index:1;background:var(--bg2)}
+.menu-header{text-align:center;margin-bottom:60px}
+.menu-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;margin-bottom:12px}
+.menu-header h2 em{font-style:italic;color:var(--gold)}
+.menu-header p{color:var(--muted);font-size:.88rem;font-weight:300}
+
+.menu-tabs{display:flex;justify-content:center;gap:0;margin-bottom:50px;border-bottom:1px solid var(--border)}
+.mtab{
+  padding:12px 28px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all .3s;border-bottom:2px solid transparent;
+  margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;
+  font-family:'Outfit',sans-serif
+}
+.mtab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+.menu-item{
+  background:var(--bg2);padding:28px 32px;
+  display:flex;justify-content:space-between;align-items:start;gap:20px;
+  transition:background .25s;position:relative;overflow:hidden
+}
+.menu-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .3s
+}
+.menu-item:hover{background:#130f0a}
+.menu-item:hover::before{transform:scaleY(1)}
+.mi-info{}
+.mi-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;margin-bottom:6px}
+.mi-desc{font-size:.75rem;color:var(--muted);line-height:1.6;font-weight:300;max-width:260px}
+.mi-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);white-space:nowrap;font-weight:400;margin-top:4px}
+
+/* EXPERIENCE */
+.exp{padding:100px 6%;position:relative;z-index:1}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:50px}
+.exp-card{background:var(--bg);padding:40px 32px;text-align:center;transition:background .3s}
+.exp-card:hover{background:var(--bg2)}
+.exp-icon{font-size:2rem;margin-bottom:20px;display:block}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;margin-bottom:12px;color:var(--text)}
+.exp-desc{font-size:.78rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* RESERVATION */
+.res{padding:100px 6%;position:relative;z-index:1;background:var(--bg2)}
+.res-inner{max-width:800px;margin:0 auto;text-align:center}
+.res-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;margin-bottom:16px}
+.res-inner h2 em{font-style:italic;color:var(--gold)}
+.res-inner p{color:var(--muted);font-size:.88rem;margin-bottom:44px;font-weight:300;line-height:1.8}
+
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res-form .full{grid-column:1/-1}
+.rf-group{display:flex;flex-direction:column;gap:6px}
+.rf-label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:left}
+.rf-input,.rf-select,.rf-textarea{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  color:var(--text);padding:13px 16px;
+  font-family:'Outfit',sans-serif;font-size:.82rem;outline:none;
+  transition:border-color .3s;width:100%
+}
+.rf-input:focus,.rf-select:focus,.rf-textarea:focus{border-color:var(--gold)}
+.rf-textarea{resize:none;height:90px}
+.rf-select option{background:var(--bg2)}
+.res-btn{
+  grid-column:1/-1;background:var(--gold);color:var(--bg);border:none;
+  padding:16px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;
+  margin-top:6px
+}
+.res-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  padding:50px 6% 30px;
+  border-top:1px solid var(--border);
+  position:relative;z-index:1
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--border)
+}
+.footer-brand .logo{display:block;margin-bottom:14px}
+.footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.7;font-weight:300;max-width:220px}
+.footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:.78rem;transition:color .2s;font-weight:300}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:.68rem;color:var(--muted)}
+.footer-made{font-size:.65rem;color:var(--muted);opacity:.5}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+
+/* MENU TAB CONTENT */
+.menu-content{display:none}
+.menu-content.active{display:grid}
+
+@media(max-width:768px){
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .about-visual{display:none}
+  .menu-grid{grid-template-columns:1fr}
+  .exp-grid{grid-template-columns:1fr}
+  .res-form{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">EMBER</a>
+  <ul class="nav-links">
+    <li><a href="#about">Haqqımızda</a></li>
+    <li><a href="#menu">Menyu</a></li>
+    <li><a href="#experience">Təcrübə</a></li>
+    <li><a href="#reservation">Rezervasiya</a></li>
+  </ul>
+  <a href="#reservation" class="nav-res">Rezervasiya</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bakı, Azərbaycan · 2019-dan</div>
+    <h1>Hər <em>Yeməyin</em><br>Arxasında<br>Bir Hekayə Var</h1>
+    <p class="hero-sub">Ən təzə yerli məhsullar, klassik Azərbaycan reseptlərinin müasir yozumu. Hər dişdə bir xatirə.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-gold">Menyuya Bax</a>
+      <a href="#reservation" class="btn-outline">Masa Ayırt</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Aşağı</span>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="rv">
+      <div class="about-label">Bizim Hekayəmiz</div>
+      <h2>Sadə Daddan<br><em>Sənətə</em> Gedən Yol</h2>
+      <p>2019-cu ildə kiçik bir ailə restoranı olaraq açıldıq. Missiyamız sadə idi — nənənizin mətbəxindən çıxmış yeməkləri beş ulduzlu təqdimatla masanıza gətirmək.</p>
+      <p>Hər gün səhər bazarından seçilən təzə məhsullar, günün işığıyla hazırlanan yeməklər. Konservant yoxdur, süni ləzzət yoxdur — yalnız həqiqi dad.</p>
+      <div class="about-stats">
+        <div><div class="astat-n">5K+</div><div class="astat-l">Məmnun Müştəri</div></div>
+        <div><div class="astat-n">48</div><div class="astat-l">Orijinal Resept</div></div>
+        <div><div class="astat-n">6</div><div class="astat-l">İl Təcrübə</div></div>
+      </div>
+    </div>
+    <div class="about-visual rv">
+      <div class="av-main">🍽️</div>
+      <div class="av-accent">🌿</div>
+      <div class="av-tag">Günlük Təzə</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<section class="menu" id="menu">
+  <div class="menu-header rv">
+    <div class="about-label" style="display:flex;align-items:center;justify-content:center;gap:16px">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+      Menyumuz
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+    </div>
+    <h2>Seçilmiş <em>Ləzzətlər</em></h2>
+    <p>Günlük hazırlanan, yalnız təzə məhsullardan ibarət menyu</p>
+  </div>
+
+  <div class="menu-tabs rv">
+    <button class="mtab active" onclick="switchTab('starters')">Başlanğıc</button>
+    <button class="mtab" onclick="switchTab('mains')">Əsas</button>
+    <button class="mtab" onclick="switchTab('desserts')">Şirin</button>
+    <button class="mtab" onclick="switchTab('drinks')">İçki</button>
+  </div>
+
+  <div id="starters" class="menu-content active menu-grid rv">
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Qozlu Badımcan Kavurması</div><div class="mi-desc">Közlənmiş badımcan, üzüm sirkəsi, taze kişniş ilə</div></div><div class="mi-price">12 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Ev Pendiri Seçkisi</div><div class="mi-desc">3 növ yerli pendir, üzüm, qoz, bal ilə</div></div><div class="mi-price">18 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Cəng Şorbası</div><div class="mi-desc">Günlük hazırlanan ənənəvi soğan şorbası</div></div><div class="mi-price">9 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Koftə Bozbash</div><div class="mi-desc">Əl yoğrulan koftə, noxud, kartof, şabalıd</div></div><div class="mi-price">14 ₼</div></div>
+  </div>
+
+  <div id="mains" class="menu-content menu-grid rv">
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Şah Plov</div><div class="mi-desc">Qazmaqda bişirilən, quru meyvəli, ətirlı ənənəvi plov</div></div><div class="mi-price">28 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Lülə Kebab Seçkisi</div><div class="mi-desc">3 növ lülə, soğan turşusu, lavash ilə</div></div><div class="mi-price">32 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Balıq Levengi</div><div class="mi-desc">Doldurulmuş fərəngiz balığı, cəviz-soğan ilə</div></div><div class="mi-price">36 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Səbzili Dolma</div><div class="mi-desc">Üzüm yarpağında quzu ət, tərəvəz, göyərti</div></div><div class="mi-price">24 ₼</div></div>
+  </div>
+
+  <div id="desserts" class="menu-content menu-grid rv">
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Paklavası Seçkisi</div><div class="mi-desc">5 növ ev paklavası, çay ilə</div></div><div class="mi-price">16 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Şəkərbura</div><div class="mi-desc">Ənənəvi, əl işi, kətan yağında</div></div><div class="mi-price">10 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Firni</div><div class="mi-desc">Süd, düyü unu, gül suyu ilə hazırlanan klassik desert</div></div><div class="mi-price">8 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Qara Çay + Şirniyyat</div><div class="mi-desc">Ev çayı, 3 növ konfet, qənddən ibarət çay dəsti</div></div><div class="mi-price">12 ₼</div></div>
+  </div>
+
+  <div id="drinks" class="menu-content menu-grid rv">
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Doşab Şərbəti</div><div class="mi-desc">Ev hazırlaması, tut doşabı, limon, nanə</div></div><div class="mi-price">6 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Gilənar Şirəsi</div><div class="mi-desc">Təzə sıxılmış, şəkərsiz</div></div><div class="mi-price">7 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Ayran</div><div class="mi-desc">Ev qatığından, soyuq, nanəli</div></div><div class="mi-price">5 ₼</div></div>
+    <div class="menu-item"><div class="mi-info"><div class="mi-name">Armudu Çay</div><div class="mi-desc">Əsl armudu stəkanda, Lənkəran çayı</div></div><div class="mi-price">4 ₼</div></div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<section class="exp" id="experience">
+  <div style="text-align:center;max-width:600px;margin:0 auto" class="rv">
+    <div class="about-label" style="display:flex;align-items:center;justify-content:center;gap:16px">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+      Niyə Ember?
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;margin-bottom:12px">Sadəcə Yemək Deyil,<br><em style="color:var(--gold)">Bir Təcrübə</em></h2>
+    <p style="color:var(--muted);font-size:.88rem;font-weight:300;line-height:1.8">Hər ziyarətiniz xüsusi olsun deyə hər detalı düşündük.</p>
+  </div>
+  <div class="exp-grid rv">
+    <div class="exp-card">
+      <span class="exp-icon">🌾</span>
+      <div class="exp-title">Yerli Məhsullar</div>
+      <div class="exp-desc">Hər gün Abşeron, Şamaxı, Lənkəran fermalarından gətirilən təzə məhsullar. Heç bir konservant.</div>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">👨‍🍳</span>
+      <div class="exp-title">Baş Aşpaz</div>
+      <div class="exp-desc">20 il təcrübəli, Parisdə klassik fransız mətbəxi öyrənmiş, ürəyi isə Azərbaycanda qalmış aşpazımız.</div>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🕯️</span>
+      <div class="exp-title">Atmosfer</div>
+      <div class="exp-desc">Səs-küydən uzaq, şam işığında, yüngül musiqiylə doldurulmuş məkanda rahat bir axşam.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-icon">✦</span></div>
+
+<section class="res" id="reservation">
+  <div class="res-inner rv">
+    <div class="about-label" style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px">
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+      Masa Ayırd
+      <span style="width:30px;height:1px;background:var(--gold);opacity:.5;display:inline-block"></span>
+    </div>
+    <h2>Xüsusi Bir <em>Axşam</em><br>Planlaşdırın</h2>
+    <p>Masa ayırtmaq üçün aşağıdakı formu doldurun. 2 saat ərzində zəng edəcəyik.</p>
+    <div class="res-form">
+      <div class="rf-group">
+        <label class="rf-label">Ad Soyad</label>
+        <input class="rf-input" type="text" placeholder="Adınız...">
+      </div>
+      <div class="rf-group">
+        <label class="rf-label">Telefon</label>
+        <input class="rf-input" type="tel" placeholder="+994 xx xxx xx xx">
+      </div>
+      <div class="rf-group">
+        <label class="rf-label">Tarix</label>
+        <input class="rf-input" type="date">
+      </div>
+      <div class="rf-group">
+        <label class="rf-label">Nəfər sayı</label>
+        <select class="rf-select">
+          <option>1-2 nəfər</option>
+          <option>3-4 nəfər</option>
+          <option>5-6 nəfər</option>
+          <option>7+ nəfər (Xüsusi Zal)</option>
+        </select>
+      </div>
+      <div class="rf-group full">
+        <label class="rf-label">Xüsusi qeyd</label>
+        <textarea class="rf-textarea" placeholder="Ad günü, toy yıldönümü, allerji..."></textarea>
+      </div>
+      <button class="res-btn" onclick="bookTable(this)">Masa Ayırd Et</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="font-size:1.3rem">EMBER</a>
+      <p>Hər yeməyin arxasında bir hekayə var. Bizimkilər isə ürəkdən gəlir.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Keçidlər</h4>
+      <ul>
+        <li><a href="#about">Haqqımızda</a></li>
+        <li><a href="#menu">Menyu</a></li>
+        <li><a href="#experience">Niyə Biz</a></li>
+        <li><a href="#reservation">Rezervasiya</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İş Saatları</h4>
+      <ul>
+        <li><a href="#">B.E — Cümə: 12:00–23:00</a></li>
+        <li><a href="#">Şənbə: 11:00–00:00</a></li>
+        <li><a href="#">Bazar: 11:00–22:00</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Əlaqə</h4>
+      <ul>
+        <li><a href="#">+994 12 xxx xx xx</a></li>
+        <li><a href="#">info@ember.az</a></li>
+        <li><a href="#">Neftçilər pr. 12, Bakı</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Ember Restaurant. Bütün hüquqlar qorunur.</div>
+    <div class="footer-made">Sayt: <span style="color:var(--gold);opacity:1">Nexa Industries</span></div>
+  </div>
+  <div style="text-align:center;padding:10px 0 0;border-top:1px solid rgba(201,169,110,0.08);margin-top:16px;font-size:.6rem;letter-spacing:.2em;color:rgba(255,255,255,0.15);text-transform:uppercase">POWERED BY NEXA INDUSTRIES</div
+  </div>
+</footer>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'),i*80)});
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Menu tabs
+function switchTab(id){
+  document.querySelectorAll('.menu-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Reservation
+function bookTable(btn){
+  btn.textContent='✓ QƏBUL EDİLDİ — TƏŞƏKKÜRLƏr';
+  btn.style.background='transparent';
+  btn.style.border='1px solid var(--gold)';
+  btn.style.color='var(--gold)';
+  setTimeout(()=>{
+    btn.textContent='Masa Ayırd Et';
+    btn.style.cssText='';
+  },3000);
+}
+</script>
+</body>
+</html>
